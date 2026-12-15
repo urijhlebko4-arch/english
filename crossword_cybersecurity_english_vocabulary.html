@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crossword · Cybersecurity — English Vocabulary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1ecdf;
+      --surface: #f8f3e8;
+      --surface-elevated: #fcf9f2;
+      --border: #dfd6c3;
+      --border-strong: #1d2632;
+      --ink: #1d2632;
+      --ink-muted: #5b6470;
+      --cell-bg: #fffdf8;
+      --cell-block: #1d2632;
+      --cell-active-word: #ebe1cb;
+      --cell-active: #c86d3b;
+      --cell-active-bg: #f7ebd9;
+      --accent: #1d2632;
+      --accent-text: #f8f3e8;
+      --btn-bg: #ebe4d3;
+      --btn-hover: #e0d6c0;
+      --correct: #2e7d32;
+      --correct-bg: #e3f2e4;
+      --wrong: #c62828;
+      --wrong-bg: #fbe9e7;
+      --shadow: 0 4px 20px rgba(29, 38, 50, 0.06);
+      --cell-size: 36px;
+    }
+
+    html.dark {
+      --bg: #14181f;
+      --surface: #1c222b;
+      --surface-elevated: #232b36;
+      --border: #2f3947;
+      --border-strong: #4a5768;
+      --ink: #eef2f6;
+      --ink-muted: #9aa5b4;
+      --cell-bg: #252e3a;
+      --cell-block: #0d1015;
+      --cell-active-word: #2f3b4b;
+      --cell-active: #e58e58;
+      --cell-active-bg: #3b322b;
+      --accent: #e58e58;
+      --accent-text: #14181f;
+      --btn-bg: #2a3340;
+      --btn-hover: #364152;
+      --correct: #66bb6a;
+      --correct-bg: #1e3524;
+      --wrong: #ef5350;
+      --wrong-bg: #3b1e20;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 18px 32px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Grid Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    /* Active Clue Bar */
+    .active-clue-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .active-clue-content {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .active-clue-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cell-active);
+      margin-bottom: 2px;
+    }
+
+    .active-clue-text {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav-arrows {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--btn-hover);
+    }
+
+    /* Crossword Board */
+    .board-scroll {
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .crossword-grid {
+      display: grid;
+      grid-template-columns: repeat(17, var(--cell-size));
+      grid-template-rows: repeat(17, var(--cell-size));
+      border: 2px solid var(--border-strong);
+      background: var(--cell-block);
+      gap: 1px;
+      user-select: none;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .cell {
+      position: relative;
+      width: var(--cell-size);
+      height: var(--cell-size);
+      background: var(--cell-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.1s ease;
+    }
+
+    .cell.block {
+      background: var(--cell-block);
+      cursor: default;
+    }
+
+    .cell.in-word {
+      background: var(--cell-active-word);
+    }
+
+    .cell.active-cell {
+      background: var(--cell-active-bg);
+      outline: 2px solid var(--cell-active);
+      outline-offset: -2px;
+      z-index: 2;
+    }
+
+    .cell.correct {
+      background: var(--correct-bg);
+    }
+
+    .cell.correct .cell-letter {
+      color: var(--correct);
+    }
+
+    .cell.wrong {
+      background: var(--wrong-bg);
+    }
+
+    .cell.wrong .cell-letter {
+      color: var(--wrong);
+    }
+
+    .cell-num {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: calc(var(--cell-size) * 0.27);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .cell-letter {
+      font-size: calc(var(--cell-size) * 0.52);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      pointer-events: none;
+      margin-top: 2px;
+    }
+
+    /* Hidden mobile input */
+    #mobile-input {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+      top: 0;
+      left: 0;
+    }
+
+    /* Progress & Zoom row */
+    .board-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--btn-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-right: 2px;
+    }
+
+    /* Action Buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+
+    /* Clues Panel */
+    .clues-card {
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
+    .clues-section + .clues-section {
+      margin-top: 18px;
+    }
+
+    .clues-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 1;
+    }
+
+    .clue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .clue-item {
+      display: flex;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.12s ease;
+    }
+
+    .clue-item:hover {
+      background: var(--btn-bg);
+    }
+
+    .clue-item.active {
+      background: var(--cell-active-bg);
+      border-color: var(--cell-active);
+    }
+
+    .clue-item.solved {
+      opacity: 0.58;
+    }
+
+    .clue-item.solved .clue-desc {
+      text-decoration: line-through;
+    }
+
+    .clue-num {
+      font-weight: 700;
+      min-width: 22px;
+      color: var(--cell-active);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-family: "Iowan Old Style", Georgia, serif;
+      font-size: 1.7rem;
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --cell-size: 20px;
+      }
+      .card {
+        padding: 12px;
+      }
+      .clues-card {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-block">
+        <h1>CROSSWORD</h1>
+        <div class="subtitle">Cybersecurity Vocabulary · Cyber Attack Affects Thousands (GRSU)</div>
+      </div>
+      <div class="header-controls">
+        <div class="stat-pill">
+          <div class="stat-item">
+            <span class="stat-value" id="timer-display">00:00</span>
+            <span class="stat-label">Time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="words-solved-display">0 / 20</span>
+            <span class="stat-label">Words</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="card">
+        <div class="active-clue-bar">
+          <div class="active-clue-content" id="active-clue-toggle" title="Click to switch direction">
+            <div class="active-clue-meta" id="active-clue-meta">1 DOWN</div>
+            <div class="active-clue-text" id="active-clue-text">Select a cell to start</div>
+          </div>
+          <div class="nav-arrows">
+            <button class="nav-btn" id="prev-word-btn" type="button" title="Previous word" aria-label="Previous word">&lt;</button>
+            <button class="nav-btn" id="next-word-btn" type="button" title="Next word" aria-label="Next word">&gt;</button>
+          </div>
+        </div>
+
+        <div class="board-scroll">
+          <div class="crossword-grid" id="crossword-grid" role="grid" aria-label="Crossword grid"></div>
+        </div>
+        <input id="mobile-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Letter input" />
+
+        <div class="board-meta">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="letters-progress-text">0 of 0 letters</span>
+              <span id="letters-percent-text">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="zoom-controls">
+            <span class="zoom-label">Zoom</span>
+            <button class="nav-btn" id="zoom-out-btn" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+            <button class="nav-btn" id="zoom-in-btn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-primary" id="check-btn" type="button">Check</button>
+          <button class="btn" id="hint-btn" type="button">Hint</button>
+          <button class="btn" id="reveal-word-btn" type="button">Reveal Word</button>
+          <button class="btn" id="reveal-all-btn" type="button">Answers</button>
+          <button class="btn" id="reset-btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <aside class="card clues-card">
+        <div class="clues-section">
+          <h2 class="clues-heading">→ Across</h2>
+          <ul class="clue-list" id="across-clues"></ul>
+        </div>
+        <div class="clues-section">
+          <h2 class="clues-heading">↓ Down</h2>
+          <ul class="clue-list" id="down-clues"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div>20 words · Based on "Cyber Attack Affects Thousands" vocabulary</div>
+      <div>Click a cell to select a word, click again to switch direction, Tab for next word. Hyphens and spaces are omitted.</div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal">
+      <h2 id="win-title">Crossword Solved!</h2>
+      <p id="win-stats">You completed all 20 cybersecurity words.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-play-again" type="button">Play Again</button>
+        <button class="btn" id="modal-view-grid" type="button">View Grid</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GRID_SIZE = 17;
+
+    const WORDS_RAW = [
+      { word: "RANSOM", r: 0, c: 0, dir: "D", clue: "Money demanded by cybercriminals to unlock encrypted files or systems." },
+      { word: "AFFECT", r: 1, c: 0, dir: "A", clue: "To impact or cause damage to computer systems, files, or users." },
+      { word: "TRACK", r: 1, c: 5, dir: "D", clue: "To monitor and follow the activity or digital trail of a threat." },
+      { word: "PREVENT", r: 1, c: 8, dir: "A", clue: "To stop a cyber attack or security breach from happening." },
+      { word: "VIABLE", r: 1, c: 11, dir: "D", clue: "Capable of working successfully; a practical security solution." },
+      { word: "WAKEUPCALL", r: 3, c: 4, dir: "A", clue: "An event that alerts people to a serious danger they previously ignored (3 words, no spaces)." },
+      { word: "VICTIM", r: 4, c: 2, dir: "D", clue: "A person or organization harmed by a cyber attack." },
+      { word: "ACCIDENTAL", r: 6, c: 6, dir: "A", clue: "Happening by mistake rather than as a deliberate attack." },
+      { word: "CUTTINGEDGE", r: 6, c: 7, dir: "D", clue: "The newest and most advanced stage of technology (no hyphen)." },
+      { word: "THREATEN", r: 6, c: 13, dir: "D", clue: "To pose a danger or warn of harm unless demands are met." },
+      { word: "DELETE", r: 7, c: 5, dir: "D", clue: "To permanently remove files or records from a device." },
+      { word: "INVESTIGATORS", r: 8, c: 2, dir: "A", clue: "Specialists who examine digital evidence to find out who caused an attack." },
+      { word: "DATA", r: 8, c: 16, dir: "D", clue: "Digital information stored, processed, or stolen during a breach." },
+      { word: "PREVIOUS", r: 10, c: 3, dir: "A", clue: "Existing or occurring before the current version or incident." },
+      { word: "FAULT", r: 10, c: 12, dir: "A", clue: "Responsibility for a mistake or a technical defect in a system." },
+      { word: "SPREAD", r: 11, c: 1, dir: "D", clue: "To move rapidly from one computer or network to another (e.g., malware)." },
+      { word: "UPDATE", r: 12, c: 0, dir: "A", clue: "A software patch released to fix bugs and security holes." },
+      { word: "MODERN", r: 12, c: 10, dir: "A", clue: "Relating to current, advanced technology and security practices." },
+      { word: "UPTODATE", r: 14, c: 3, dir: "A", clue: "Equipped with the latest security patches and software versions (no hyphens)." },
+      { word: "BREAKTHROUGH", r: 16, c: 5, dir: "A", clue: "A major, sudden discovery or advance in cybersecurity." }
+    ];
+
+    // Build solution grid and assign standard crossword numbers
+    const solution = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+    const cellWords = Array.from({ length: GRID_SIZE }, () => Array.from({ length: GRID_SIZE }, () => []));
+
+    WORDS_RAW.forEach((item, idx) => {
+      item.id = idx;
+      item.cells = [];
+      for (let i = 0; i < item.word.length; i++) {
+        const r = item.r + (item.dir === "D" ? i : 0);
+        const c = item.c + (item.dir === "A" ? i : 0);
+        solution[r][c] = item.word[i];
+        item.cells.push({ r, c });
+        cellWords[r][c].push(item);
+      }
+    });
+
+    // Assign clue numbers in reading order (top-to-bottom, left-to-right)
+    const startMap = new Map();
+    let clueNumber = 1;
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        const startsHere = WORDS_RAW.filter(w => w.r === r && w.c === c);
+        if (startsHere.length > 0) {
+          startMap.set(`${r},${c}`, clueNumber);
+          startsHere.forEach(w => { w.num = clueNumber; });
+          clueNumber++;
+        }
+      }
+    }
+
+    const acrossWords = WORDS_RAW.filter(w => w.dir === "A").sort((a, b) => a.num - b.num);
+    const downWords = WORDS_RAW.filter(w => w.dir === "D").sort((a, b) => a.num - b.num);
+    const orderedWords = [...acrossWords, ...downWords];
+
+    // Count total unique fillable cells
+    let totalLetters = 0;
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        if (solution[r][c]) totalLetters++;
+      }
+    }
+
+    // State
+    let userGrid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(""));
+    let checkStatus = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+    let activeWord = orderedWords[0];
+    let activeCell = { r: activeWord.r, c: activeWord.c };
+    let seconds = 0;
+    let timerInterval = null;
+    let hasWon = false;
+    let cellSize = window.innerWidth <= 600 ? 20 : 36;
+
+    const STORAGE_KEY = "grsu_cyber_crossword_v1";
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          userGrid,
+          seconds,
+          hasWon,
+          dark: document.documentElement.classList.contains("dark")
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.userGrid) && parsed.userGrid.length === GRID_SIZE) {
+          userGrid = parsed.userGrid;
+        }
+        if (typeof parsed.seconds === "number") seconds = parsed.seconds;
+        if (typeof parsed.hasWon === "boolean") hasWon = parsed.hasWon;
+        if (parsed.dark) {
+          document.documentElement.classList.add("dark");
+          document.getElementById("theme-icon").textContent = "☀️";
+        }
+      } catch (e) {}
+    }
+
+    // DOM refs
+    const gridEl = document.getElementById("crossword-grid");
+    const mobileInput = document.getElementById("mobile-input");
+    const acrossListEl = document.getElementById("across-clues");
+    const downListEl = document.getElementById("down-clues");
+    const activeClueMetaEl = document.getElementById("active-clue-meta");
+    const activeClueTextEl = document.getElementById("active-clue-text");
+    const timerDisplayEl = document.getElementById("timer-display");
+    const wordsSolvedEl = document.getElementById("words-solved-display");
+    const lettersProgressEl = document.getElementById("letters-progress-text");
+    const lettersPercentEl = document.getElementById("letters-percent-text");
+    const progressFillEl = document.getElementById("progress-fill");
+    const winModalEl = document.getElementById("win-modal");
+    const winStatsEl = document.getElementById("win-stats");
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerDisplayEl.textContent = formatTime(seconds);
+      timerInterval = setInterval(() => {
+        if (!hasWon) {
+          seconds++;
+          timerDisplayEl.textContent = formatTime(seconds);
+          if (seconds % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function buildGridDOM() {
+      gridEl.innerHTML = "";
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+
+          if (!solution[r][c]) {
+            cell.classList.add("block");
+          } else {
+            const num = startMap.get(`${r},${c}`);
+            if (num) {
+              const numSpan = document.createElement("span");
+              numSpan.className = "cell-num";
+              numSpan.textContent = num;
+              cell.appendChild(numSpan);
+            }
+            const letterSpan = document.createElement("span");
+            letterSpan.className = "cell-letter";
+            cell.appendChild(letterSpan);
+
+            cell.addEventListener("click", () => handleCellClick(r, c));
+          }
+          gridEl.appendChild(cell);
+        }
+      }
+    }
+
+    function buildCluesDOM() {
+      acrossListEl.innerHTML = "";
+      downListEl.innerHTML = "";
+
+      acrossWords.forEach(w => {
+        const li = createClueItem(w);
+        acrossListEl.appendChild(li);
+      });
+      downWords.forEach(w => {
+        const li = createClueItem(w);
+        downListEl.appendChild(li);
+      });
+    }
+
+    function createClueItem(w) {
+      const li = document.createElement("li");
+      li.className = "clue-item";
+      li.dataset.wordId = w.id;
+      const numSpan = document.createElement("span");
+      numSpan.className = "clue-num";
+      numSpan.textContent = w.num;
+      const descSpan = document.createElement("span");
+      descSpan.className = "clue-desc";
+      descSpan.textContent = w.clue;
+      li.appendChild(numSpan);
+      li.appendChild(descSpan);
+      li.addEventListener("click", () => selectWord(w, true));
+      return li;
+    }
+
+    function handleCellClick(r, c) {
+      const wordsHere = cellWords[r][c];
+      if (!wordsHere || wordsHere.length === 0) return;
+
+      if (activeCell.r === r && activeCell.c === c && wordsHere.length > 1) {
+        const other = wordsHere.find(w => w.id !== activeWord.id);
+        if (other) activeWord = other;
+      } else if (!wordsHere.some(w => w.id === activeWord.id)) {
+        activeWord = wordsHere[0];
+      }
+      activeCell = { r, c };
+      focusInput();
+      render();
+    }
+
+    function selectWord(word, jumpToFirstEmpty = false) {
+      activeWord = word;
+      if (jumpToFirstEmpty) {
+        const emptyCell = word.cells.find(pos => !userGrid[pos.r][pos.c]);
+        activeCell = emptyCell ? { ...emptyCell } : { r: word.r, c: word.c };
+      } else {
+        activeCell = { r: word.r, c: word.c };
+      }
+      focusInput();
+      render();
+    }
+
+    function focusInput() {
+      mobileInput.value = "";
+      mobileInput.focus({ preventScroll: true });
+    }
+
+    function isWordSolved(word) {
+      return word.cells.every((pos, i) => userGrid[pos.r][pos.c] === word.word[i]);
+    }
+
+    function render() {
+      const activeSet = new Set(activeWord.cells.map(p => `${p.r},${p.c}`));
+      let filledCount = 0;
+
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (!solution[r][c]) continue;
+          const idx = r * GRID_SIZE + c;
+          const cellEl = gridEl.children[idx];
+          const letterEl = cellEl.querySelector(".cell-letter");
+          const val = userGrid[r][c];
+          letterEl.textContent = val;
+          if (val) filledCount++;
+
+          cellEl.classList.toggle("in-word", activeSet.has(`${r},${c}`));
+          cellEl.classList.toggle("active-cell", activeCell.r === r && activeCell.c === c);
+          cellEl.classList.toggle("correct", checkStatus[r][c] === "correct");
+          cellEl.classList.toggle("wrong", checkStatus[r][c] === "wrong");
+        }
+      }
+
+      const dirLabel = activeWord.dir === "A" ? "ACROSS" : "DOWN";
+      activeClueMetaEl.textContent = `${activeWord.num} ${dirLabel}`;
+      activeClueTextEl.textContent = activeWord.clue;
+
+      let solvedWordsCount = 0;
+      document.querySelectorAll(".clue-item").forEach(li => {
+        const w = WORDS_RAW[Number(li.dataset.wordId)];
+        const solved = isWordSolved(w);
+        if (solved) solvedWordsCount++;
+        li.classList.toggle("active", w.id === activeWord.id);
+        li.classList.toggle("solved", solved);
+      });
+
+      wordsSolvedEl.textContent = `${solvedWordsCount} / ${WORDS_RAW.length}`;
+      lettersProgressEl.textContent = `${filledCount} of ${totalLetters} letters`;
+      const pct = Math.round((filledCount / totalLetters) * 100);
+      lettersPercentEl.textContent = `${pct}%`;
+      progressFillEl.style.width = `${pct}%`;
+
+      if (solvedWordsCount === WORDS_RAW.length && !hasWon) {
+        hasWon = true;
+        saveState();
+        winStatsEl.textContent = `You solved all 20 cybersecurity words in ${formatTime(seconds)}.`;
+        winModalEl.classList.add("open");
+      }
+    }
+
+    function moveInWord(step) {
+      const idx = activeWord.cells.findIndex(p => p.r === activeCell.r && p.c === activeCell.c);
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < activeWord.cells.length) {
+        activeCell = { ...activeWord.cells[nextIdx] };
+      }
+    }
+
+    function cycleWord(delta) {
+      const idx = orderedWords.findIndex(w => w.id === activeWord.id);
+      const nextIdx = (idx + delta + orderedWords.length) % orderedWords.length;
+      selectWord(orderedWords[nextIdx], true);
+      const activeLi = document.querySelector(`.clue-item[data-word-id="${orderedWords[nextIdx].id}"]`);
+      if (activeLi) activeLi.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function handleLetterInput(ch) {
+      const letter = ch.toUpperCase().replace(/[^A-Z]/g, "");
+      if (!letter) return;
+      userGrid[activeCell.r][activeCell.c] = letter[0];
+      checkStatus[activeCell.r][activeCell.c] = null;
+      moveInWord(1);
+      saveState();
+      render();
+    }
+
+    document.addEventListener("keydown", e => {
+      if (winModalEl.classList.contains("open")) {
+        if (e.key === "Escape") winModalEl.classList.remove("open");
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === "Tab") {
+        e.preventDefault();
+        cycleWord(e.shiftKey ? -1 : 1);
+        return;
+      }
+
+      if (e.key === " ") {
+        const wordsHere = cellWords[activeCell.r][activeCell.c];
+        if (wordsHere.length > 1) {
+          e.preventDefault();
+          activeWord = wordsHere.find(w => w.id !== activeWord.id);
+          render();
+        }
+        return;
+      }
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (userGrid[activeCell.r][activeCell.c]) {
+          userGrid[activeCell.r][activeCell.c] = "";
+          checkStatus[activeCell.r][activeCell.c] = null;
+        } else {
+          moveInWord(-1);
+          userGrid[activeCell.r][activeCell.c] = "";
+          checkStatus[activeCell.r][activeCell.c] = null;
+        }
+        saveState();
+        render();
+        return;
+      }
+
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const dr = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+        const dc = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        let nr = activeCell.r + dr;
+        let nc = activeCell.c + dc;
+        while (nr >= 0 && nr < GRID_SIZE && nc >= 0 && nc < GRID_SIZE) {
+          if (solution[nr][nc]) {
+            activeCell = { r: nr, c: nc };
+            const wordsHere = cellWords[nr][nc];
+            if (!wordsHere.some(w => w.id === activeWord.id)) {
+              const preferredDir = dc !== 0 ? "A" : "D";
+              activeWord = wordsHere.find(w => w.dir === preferredDir) || wordsHere[0];
+            }
+            render();
+            break;
+          }
+          nr += dr;
+          nc += dc;
+        }
+        return;
+      }
+
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        handleLetterInput(e.key);
+      }
+    });
+
+    mobileInput.addEventListener("input", e => {
+      if (e.target.value) {
+        handleLetterInput(e.target.value.slice(-1));
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("active-clue-toggle").addEventListener("click", () => {
+      const wordsHere = cellWords[activeCell.r][activeCell.c];
+      if (wordsHere.length > 1) {
+        activeWord = wordsHere.find(w => w.id !== activeWord.id);
+        render();
+      }
+    });
+
+    document.getElementById("prev-word-btn").addEventListener("click", () => cycleWord(-1));
+    document.getElementById("next-word-btn").addEventListener("click", () => cycleWord(1));
+
+    document.getElementById("check-btn").addEventListener("click", () => {
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (!solution[r][c] || !userGrid[r][c]) {
+            checkStatus[r][c] = null;
+          } else {
+            checkStatus[r][c] = userGrid[r][c] === solution[r][c] ? "correct" : "wrong";
+          }
+        }
+      }
+      render();
+    });
+
+    document.getElementById("hint-btn").addEventListener("click", () => {
+      const { r, c } = activeCell;
+      userGrid[r][c] = solution[r][c];
+      checkStatus[r][c] = "correct";
+      moveInWord(1);
+      saveState();
+      render();
+    });
+
+    document.getElementById("reveal-word-btn").addEventListener("click", () => {
+      activeWord.cells.forEach((pos, i) => {
+        userGrid[pos.r][pos.c] = activeWord.word[i];
+        checkStatus[pos.r][pos.c] = "correct";
+      });
+      saveState();
+      render();
+    });
+
+    document.getElementById("reveal-all-btn").addEventListener("click", () => {
+      for (let r = 0; r < GRID_SIZE; r++) {
+        for (let c = 0; c < GRID_SIZE; c++) {
+          if (solution[r][c]) {
+            userGrid[r][c] = solution[r][c];
+            checkStatus[r][c] = "correct";
+          }
+        }
+      }
+      saveState();
+      render();
+    });
+
+    function resetCrossword() {
+      userGrid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(""));
+      checkStatus = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+      seconds = 0;
+      hasWon = false;
+      winModalEl.classList.remove("open");
+      selectWord(orderedWords[0], false);
+      timerDisplayEl.textContent = "00:00";
+      saveState();
+      render();
+    }
+
+    document.getElementById("reset-btn").addEventListener("click", resetCrossword);
+    document.getElementById("modal-play-again").addEventListener("click", resetCrossword);
+    document.getElementById("modal-view-grid").addEventListener("click", () => {
+      winModalEl.classList.remove("open");
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.getElementById("theme-icon").textContent = isDark ? "☀️" : "🌙";
+      saveState();
+    });
+
+    function applyZoom(delta) {
+      cellSize = Math.min(48, Math.max(18, cellSize + delta));
+      document.documentElement.style.setProperty("--cell-size", `${cellSize}px`);
+    }
+
+    document.getElementById("zoom-in-btn").addEventListener("click", () => applyZoom(4));
+    document.getElementById("zoom-out-btn").addEventListener("click", () => applyZoom(-4));
+
+    loadState();
+    buildGridDOM();
+    buildCluesDOM();
+    render();
+    startTimer();
+  </script>
+</body>
+</html>
